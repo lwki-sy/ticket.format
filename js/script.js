@@ -64,11 +64,12 @@ Detailed Resolution: ${callresolution}
 
 
 // Function for CRM Checking
-function generateCRMChecking() {
+function generateCRMSummary() {
   const name = document.getElementById("name").value;
-  const phonenum = document.getElementById("phonenum").value || "Not Provided";
-  const serialnum = document.getElementById("serialnum").value || "N/A";
-  const address = document.getElementById("address").value || "N/A";
+  const phonenum = document.getElementById("phonenum").value;
+  const email = document.getElementById("email").value;
+  const serialnum = document.getElementById("serialnum").value;
+  const address = document.getElementById("address").value;
   const ticketnum = document.getElementById("ticketnum").value;
   const casenum = document.getElementById("casenum").value;
   const action = document.getElementById("action").value;
@@ -78,7 +79,8 @@ function generateCRMChecking() {
 
 
   const template = 
-`Ticket Number: ${ticketnum}
+`${email}
+Ticket Number: ${ticketnum}
 Customer Name: ${name}
 Customer Phone Number: ${phonenum}
 Address: ${address}
@@ -93,54 +95,6 @@ SAP Number: ${sapnum}
   document.getElementById("output").value = template;
 }
 
-
-
-
-// Function for CRM Summarization
-function generateCRMSummary() {
-  const name = document.getElementById("name").value;
-  const phonenum = document.getElementById("phonenum").value || "Not Provided";
-  const email = document.getElementById("email").value || "Not Provided";
-  const serialnum = document.getElementById("serialnum").value || "N/A";
-  const address = document.getElementById("address").value || "N/A";
-  const purchaseplace = document.getElementById("purchaseplace").value || "N/A";
-  const casenum = document.getElementById("casenum").value;
-  const action = document.getElementById("action").value;
-  const partnumdesc = document.getElementById("partnumdesc").value;
-  const financialval = document.getElementById("financialval").value;
-  const sapnum = document.getElementById("sapnum").value||"Pending";
-  const dispatchnum = document.getElementById("dispatchnum").value|| "N/A";
-
-  // Get raw values without forcing "N/A" early
-const rawDate = document.getElementById("purchasedate").value;
-const formattedDate = formatDate(rawDate); 
-const purchasedateText = document.getElementById("purchasedateText").value;
-
-// Combine formatted date picker + extra text field seamlessly
-const combinedDate = [formattedDate, purchasedateText].filter(Boolean).join(" ");
-const finalDateDisplay = combinedDate ? `${combinedDate}` : "";
-
-
-  const template = 
-`Customer Name: ${name}
-Customer Phone Number: ${phonenum}
-Email Address: ${email}
-Shipping Address: ${address}
-
-Entitlement: ${serialnum}
-Date of Purchase: ${finalDateDisplay}
-Place of Purchase: ${purchaseplace}
-
-Case Number: ${casenum}
-Action: ${action}
-Part#/Description: ${partnumdesc}
-Financial Impact Value: ${financialval}
-SAP Number: ${sapnum}
-Dispatch Number: ${dispatchnum}
-`;
-
-  document.getElementById("output").value = template;
-}
 
 
 // Copy to clipboard
