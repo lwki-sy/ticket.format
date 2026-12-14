@@ -69,6 +69,19 @@ function generateCRMSummary() {
   const phonenum = document.getElementById("phonenum").value;
   const email = document.getElementById("email").value;
   const serialnum = document.getElementById("serialnum").value;
+  const equipmodel = document.getElementById("equipmodel").value || "N/A";
+
+// Get raw values without forcing "N/A" early
+const rawDate = document.getElementById("purchasedate").value;
+const formattedDate = formatDate(rawDate); 
+const purchasedateText = document.getElementById("purchasedateText").value;
+
+// Combine formatted date picker + extra text field seamlessly
+const combinedDate = [formattedDate, purchasedateText].filter(Boolean).join(" ");
+const finalDateDisplay = combinedDate ? `${combinedDate}` : "";
+
+  const purchaseplace = document.getElementById("purchaseplace").value || "N/A";
+
   const address = document.getElementById("address").value;
   const ticketnum = document.getElementById("ticketnum").value;
   const casenum = document.getElementById("casenum").value;
@@ -83,8 +96,9 @@ function generateCRMSummary() {
 Ticket Number: ${ticketnum}
 Customer Name: ${name}
 Customer Phone Number: ${phonenum}
+Purchase info: ${finalDateDisplay} at ${purchaseplace} 
 Address: ${address}
-Entitlement: ${serialnum}
+Entitlement: ${serialnum} / ${equipmodel}
 Case Number: ${casenum}
 Action: ${action}
 Part#/Description: ${partnumdesc}
