@@ -69,7 +69,7 @@ function generateCRMSummary() {
   const phonenum = document.getElementById("phonenum").value;
   const email = document.getElementById("email").value;
   const serialnum = document.getElementById("serialnum").value;
-  const equipmodel = document.getElementById("equipmodel").value || "N/A";
+  const equipmodel = document.getElementById("equipmodel").value;
 
 // Get raw values without forcing "N/A" early
 const rawDate = document.getElementById("purchasedate").value;
@@ -80,7 +80,7 @@ const purchasedateText = document.getElementById("purchasedateText").value;
 const combinedDate = [formattedDate, purchasedateText].filter(Boolean).join(" ");
 const finalDateDisplay = combinedDate ? `${combinedDate}` : "";
 
-  const purchaseplace = document.getElementById("purchaseplace").value || "N/A";
+  const purchaseplace = document.getElementById("purchaseplace").value;
 
   const address = document.getElementById("address").value;
   const ticketnum = document.getElementById("ticketnum").value;
